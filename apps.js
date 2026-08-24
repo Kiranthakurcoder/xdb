@@ -78,6 +78,11 @@ app.use("/auth", authRoutes);
 app.use("/create", postRoutes);
 app.use("/admin", userRoutes);
 
+app.use((err, req, res, next) => {
+  console.error("ERROR:", err.message);
+  res.status(400).json({ success: false, message: err.message });
+});
+
 // ------------------- Start Server -------------------
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
