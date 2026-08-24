@@ -18,7 +18,7 @@ const post = async (req, res) => {
 
 const uploadProfilePic = async (req, res) => {
   const user = await UserModel.findOne({ email: req.user.email });
-  user.profilepic = req.file.filename;
+   user.profilepic = req.file.path; 
   await user.save();
   res.json({ success: true, message: "Profile picture updated" });
 };

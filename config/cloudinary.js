@@ -1,20 +1,9 @@
-// import cloudinary from "cloudinary";
+const cloudinary = require("cloudinary").v2;
 
-// cloudinary.config({
-//   cloud_name: "djiskult9",
-//   api_key: "949754124699739",
-//   api_secret: "KXF477wqH1Jb_xwAd8qq0SnrlAs",
-// });
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
-// export default cloudinary;
-
-// const cloudinary = require("cloudinary").v2;
-
-// cloudinary.config({
-//   cloud_name: "djiskult9",
-//   api_key: "949754124699739",
-//   api_secret: "KXF477wqH1Jb_xwAd8qq0SnrlAs",
-// });
-
-// module.exports = cloudinary;
-
+module.exports = cloudinary;

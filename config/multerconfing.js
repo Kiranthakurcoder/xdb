@@ -70,26 +70,26 @@
 
 // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 
-const multer = require("multer");
-const path = require("path");
-const crypto = require("crypto");
+// const multer = require("multer");
+// const path = require("path");
+// const crypto = require("crypto");
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, './public/uploads');  // ✅ uploads folder ke andar save hoga
-  },  
-  filename: function (req, file, cb) {
-    crypto.randomBytes(12, (err, bytes) => {
-      if (err) return cb(err);
-      const fn = bytes.toString("hex") + path.extname(file.originalname);
-      cb(null, fn);
-    });  
-  }  
-});  
+// const storage = multer.diskStorage({
+//   destination: function (req, file, cb) {
+//     cb(null, './public/uploads');  // ✅ uploads folder ke andar save hoga
+//   },  
+//   filename: function (req, file, cb) {
+//     crypto.randomBytes(12, (err, bytes) => {
+//       if (err) return cb(err);
+//       const fn = bytes.toString("hex") + path.extname(file.originalname);
+//       cb(null, fn);
+//     });  
+//   }  
+// });  
 
-const upload = multer({ storage: storage });
+// const upload = multer({ storage: storage });
 
-module.exports = upload;
+// module.exports = upload;
 
 
 
@@ -129,3 +129,20 @@ module.exports = upload;
 
 
 
+
+const multer = require("multer");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const cloudinary = require("./cloudinary");
+
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: "sonix-app",           // Cloudinary pe folder name
+    allowed_formats: ["jpg", "jpeg", "png", "webp"],
+    transformation: [{ width: 800, height: 800, crop: "limit" }],
+  },
+});
+
+const upload = multer({ storage: storage });
+
+module.exports = upload;
