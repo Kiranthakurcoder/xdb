@@ -27,3 +27,19 @@ xdb/
 ├── public/          # Static files
 ├── apps.js          # Main Express application entry point
 └── package.json     # Project dependencies
+
+
+git clone https://github.com/Kiranthakurcoder/xdb.git
+cd xdb
+
+npm install
+
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+npm run dev
+
+The server should start at http://localhost:5000.
