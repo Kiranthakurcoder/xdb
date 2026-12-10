@@ -9,6 +9,7 @@ const createPost = async (req, res) => {
     user: user._id,
     content,
     image: req.file ? req.file.path : null, 
+    
   });
   user.posts.push(post._id);
   await user.save();

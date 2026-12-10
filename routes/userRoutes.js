@@ -11,7 +11,6 @@ const {
 } = require("../controllers/userController");
 router.get("/profile", isLogIn, profile);
 router.get("/post", post);
-// router.post("/upload", isLogIn, upload.single("images"), uploadProfilePic);
 router.post("/upload", isLogIn, upload.single("image"), uploadProfilePic);
 
 module.exports = router;

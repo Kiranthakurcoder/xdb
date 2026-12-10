@@ -6,6 +6,7 @@ const profile = async (req, res) => {
   res.json({ success: true, user });
 };
 
+
 const post = async (req, res) => {
   try {
     const posts = await postModel.find().populate("user").sort({ date: -1 });

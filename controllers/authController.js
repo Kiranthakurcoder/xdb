@@ -2,7 +2,7 @@ const UserModel = require("../models/user");
 const bcrypt = require("bcryptjs");
 const { genratetoken } = require("../utils/TokenGenrator");
 
-// 🔴 Register Controller
+
 module.exports.register = async (req, res) => {
   const { name, username, email, password, age } = req.body;
   const exist = await UserModel.findOne({ email });
@@ -22,8 +22,8 @@ module.exports.register = async (req, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
-    secure: true,      // ✅ Important for deployment (HTTPS)
-    sameSite: "none",  // ✅ For cross-origin (React <-> Express)
+    secure: true,     
+    sameSite: "none",  
   });
 
   res.json({ success: true, message: "Registered successfully" });

@@ -18,3 +18,4 @@ router.get("/delete/:id", isLogIn, deletePost);
 router.post("/update/:id", isLogIn, updatePost);
 
 module.exports = router;
+
